@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShotCheck</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <header>
+
+    <h1>Is The Payment Screenshot Real?</h1>
+    <p>In this era of AI, we can't trust everything we see. This free site helps reduce scams by checking payment screenshots for signs of editing.</p>
+    <p>Upload a payment receipt or transaction screenshot to get started.</p>
+  </header>
+
+  <hr>
+
+  <main>
+    <section>
+      <h2>Upload a screenshot</h2>
+      <input type="file" id="fileInput" accept="image/*">
+    </section>
+        <section id="result" hidden>
+      <h2>Image details</h2>
+      <img id="preview" alt="Preview of your screenshot">
+      <ul>
+        <li id="fileName"></li>
+        <li id="fileType"></li>
+        <li id="fileSize"></li>
+        <li id="fileDimensions"></li>
+        <li id="fileModified"></li>
+         <li id="metaResult"></li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <h3>Important</h3>
+      <p>
+        This tool gives a <strong>risk estimate only</strong>. It can be wrong, and it is
+        <strong>not proof of payment</strong>. Always open your own bank or payment app
+        to confirm the money has actually arrived.
+      </p>
+    </section>
+
+    <hr>
+
+    <section>
+      <h3>Why this site exists</h3>
+      <p>
+        Payment scams using fake screenshots are increasingly common. This free tool
+        helps you spot obvious signs of editing before you hand over goods or services.
+      </p>
+    </section>
+  </main>
+
+  <hr>
+
+  <footer>
+    <p><small>Your image is checked in your browser and is not uploaded anywhere.</small></p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
