@@ -3,66 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShotCheck</title>
+  <title>ShotCheck - Check If an Image Was Edited</title>
   <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
 
   <header>
-
-    <h1>Is The Payment Screenshot Real?</h1>
-    <p>In this era of AI, we can't trust everything we see. This free site helps reduce scams by checking payment screenshots for signs of editing.</p>
-    <p>Upload a payment receipt or transaction screenshot to get started.</p>
+    <h1>ShotCheck</h1>
+    <p>A free, lightweight tool that helps you find out whether an image you were sent is original or has been modified.</p>
+    <p>In this era of AI, images are easy to edit and easy to fake. ShotCheck was made to help reduce scams.</p>
   </header>
-
-  <hr>
 
   <main>
     <section>
-      <h2>Upload a screenshot</h2>
+      <h2>Upload an image</h2>
       <input type="file" id="fileInput" accept="image/*">
     </section>
-        <section id="result" hidden>
+
+    <section id="result" hidden>
       <h2>Image details</h2>
-      <img id="preview" alt="Preview of your screenshot">
+      <img id="preview" alt="Preview of your image">
       <ul>
         <li id="fileName"></li>
         <li id="fileType"></li>
         <li id="fileSize"></li>
         <li id="fileDimensions"></li>
         <li id="fileModified"></li>
-         <li id="metaResult"></li>
+        <li id="metaResult"></li>
       </ul>
     </section>
 
-    <hr>
+    <section>
+      <h3>How it works</h3>
+      <p>
+        ShotCheck reads the metadata hidden inside your image, such as its type, size,
+        dates, and any editing software named in it, and shows you the result.
+      </p>
+    </section>
 
     <section>
       <h3>Important</h3>
       <p>
-        This tool gives a <strong>risk estimate only</strong>. It can be wrong, and it is
-        <strong>not proof of payment</strong>. Always open your own bank or payment app
-        to confirm the money has actually arrived.
+        ShotCheck gives a <strong>risk estimate, not a verdict</strong>. It can be wrong,
+        and it can miss a careful edit. It is <strong>not proof of payment</strong>.
+        Always open your own bank or payment app to confirm that money has actually arrived.
+      </p>
+      <p>
+        It depends on metadata. If an image has none, which is common for screenshots and
+        images forwarded through chat apps, there is very little for ShotCheck to go on.
       </p>
     </section>
 
-    <hr>
-
     <section>
-      <h3>Why this site exists</h3>
+      <h3>Your privacy</h3>
       <p>
-        Payment scams using fake screenshots are increasingly common. This free tool
-        helps you spot obvious signs of editing before you hand over goods or services.
+        Your images are checked inside your own browser. They are never uploaded or stored,
+        and ShotCheck has no database.
       </p>
     </section>
   </main>
 
-  <hr>
-
-  <footer>
-    <p><small>Your image is checked in your browser and is not uploaded anywhere.</small></p>
+  <foot;er>
+    <p><small>ShotCheck &copy; 2026. Free to use. Results are estimates only.</small></p>
   </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js"></script>
   <script src="script.js"></script>
 </body>
