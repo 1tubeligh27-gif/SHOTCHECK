@@ -1,36 +1,36 @@
 # ShotCheck
 
-ShotCheck is a free, lightweight tool that helps you find out whether an image you were sent is original or has been edited.
+ShotCheck is a small, free tool that tells you whether an image someone sent you looks original or has been edited.
 
-These days anyone can change an image in a few minutes, and scammers use that to fool people. I built ShotCheck to help cut down on that, one image at a time.
+Editing an image takes a few minutes now, and scammers take advantage of that. I made ShotCheck to make their job a bit harder, one image at a time.
 
-## Please read this first
+## Read this first
 
-ShotCheck gives a **risk estimate, not a verdict**. It can be wrong, and it can miss a careful edit.
+ShotCheck gives you a risk estimate. It doesn't give you a verdict. It can be wrong, and a careful edit can slip right past it.
 
-It is also **not proof of payment**. If someone sends you a payment screenshot, the only real confirmation is the money showing up in your own bank or payment app. Always check there.
+It is also not proof of payment. If someone sends you a payment screenshot, the only real confirmation is the money showing up in your own bank or payment app. Check there, every time.
 
 ## What it does
 
-You pick an image, and ShotCheck:
+You pick an image, and ShotCheck will:
 
-- Shows a preview along with basic details like its name, type, size, and dimensions
-- Reads the image's metadata (the hidden information stored inside the file)
-- Warns you if editing software such as Photoshop or Canva is named in it
+- Show a preview with the basics: name, type, size, and dimensions
+- Read the image's metadata (the hidden info stored inside the file)
+- Warn you if the metadata mentions editing software like Photoshop or Canva
 
 ## Privacy
 
-Your images stay in your browser. They are not uploaded, not stored, and there is no database behind this. ShotCheck doesn't collect anything about you.
+Your images never leave your browser. Nothing is uploaded or stored, and there's no database behind this. ShotCheck doesn't collect anything about you.
 
-## Good to know
+## Things to know
 
-ShotCheck works from metadata, so it can only be as useful as the metadata in the image.
+ShotCheck only looks at metadata, so it's only as useful as the metadata the image happens to have.
 
-- Many screenshots have little or none
-- Chat apps like WhatsApp and Telegram often strip metadata
-- Metadata can be removed on purpose
+- A lot of screenshots have very little or none
+- Apps like WhatsApp and Telegram often strip metadata out
+- Someone can also remove it on purpose
 
-If an image has no metadata, there isn't much for ShotCheck to look at, so "nothing found" never means "this is genuine."
+If there's no metadata, there's not much for ShotCheck to go on. So "nothing found" doesn't mean "this is genuine."
 
 ## How to run it
 
@@ -40,7 +40,7 @@ There's nothing to install.
 2. Open `index.html` in your browser
 3. Choose an image
 
-You need an internet connection, since the metadata library loads from a CDN.
+You'll need an internet connection, because the metadata library loads from a CDN.
 
 ## Built with
 
@@ -55,12 +55,12 @@ style.css    how it looks
 script.js    what it does
 ```
 
-## Where it's going
+## What's next
 
-This is a learning project and I'm adding to it step by step. Things I'd like to add:
+This is a learning project, and I'm building it up bit by bit. Here's what I'd like to add:
 
 - [ ] ELA (Error Level Analysis) to highlight edited areas
-- [ ] Reading text from screenshots with OCR
-- [ ] A simple Low / Medium / High risk result with reasons
+- [ ] OCR to read text from screenshots
+- [ ] A simple Low / Medium / High risk result, with reasons
 
-If you find a bug or have an idea, I'd be glad to hear it.
+Found a bug or have an idea? I'd love to hear it.
