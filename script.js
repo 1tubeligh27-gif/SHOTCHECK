@@ -1,121 +1,102 @@
-(function () {
-  "use strict";
 
-  const fileInput      = document.getElementById("fileInput");
-  const resultSection  = document.getElementById("result");
-  const preview        = document.getElementById("preview");
-  const fileNameEl     = document.getElementById("fileName");
-  const fileTypeEl     = document.getElementById("fileType");
-  const fileSizeEl     = document.getElementById("fileSize");
-  const fileDimensions = document.getElementById("fileDimensions");
-  const fileModifiedEl = document.getElementById("fileModified");
-  const metaResultEl   = document.getElementById("metaResult");
+  const input = document.getElementById("fileInput");
+  const box = document.getElementById("result");
+  const img = document.getElementById("preview");
+  
+  const nameText = document.getElementById("fileName");
+  const typeText = document.getElementById("fileType");
+  const sizeText = document.getElementById("fileSize");
+  const sizePxText = document.getElementById("fileDimensions");
+  const dateText = document.getElementById("fileModified");
+  const metaText = document.getElementById("metaResult");
 
-  const EDITORS = [
+  const apps = [
     "photoshop", "canva", "gimp", "lightroom", "snapseed", "picsart",
     "pixlr", "paint.net", "affinity", "figma", "illustrator", "photopea"
   ];
 
-
-  function revokePreviewUrl() {
-    if (preview.src && preview.src.startsWith("blob:")) {
-      URL.revokeObjectURL(preview.src);
+  function clearOldImage() {
+    if (img.src.startsWith("blob:")) {
+      URL.revokeObjectURL(img.src);
     }
   }
 
+  function clearAll() {
+    box.hidden = true;
+    clearOldImage();
+    img.removeAttribute("src");
+    img.alt = "Preview of your image";
 
-  function resetResult() {
-    resultSection.hidden = true;
-    revokePreviewUrl();
-    preview.removeAttribute("src");
-    preview.alt = "Preview of your image";
-
-    fileNameEl.textContent     = "";
-    fileTypeEl.textContent     = "";
-    fileSizeEl.textContent     = "";
-    fileDimensions.textContent = "";
-    fileModifiedEl.textContent = "";
-    metaResultEl.textContent   = "";
-    metaResultEl.className     = "";
+    nameText.textContent = "";
+    typeText.textContent = "";
+    sizeText.textContent = "";
+    sizePxText.textContent = "";
+    dateText.textContent = "";
+    metaText.textContent = "";
+    metaText.className = "";
   }
 
-
-
-  fileInput.addEventListener("change", async function () {
-    const file = fileInput.files && fileInput.files[0];
+  input.addEventListener("change", async () => {
+    const file = input.files?.[0];
     if (!file) {
-      resetResult();
+      clearAll();
       return;
     }
 
-  
     if (!file.type.startsWith("image/")) {
-      resetResult();
-
-      resultSection.hidden = false;
-      fileNameEl.textContent = "Please choose an image file.";
+      clearAll();
+      box.hidden = false;
+      nameText.textContent = "Please choose an image file.";
       return;
     }
 
-    fileNameEl.textContent = "Name: " + file.name;
-    fileTypeEl.textContent = "Type: " + file.type;
-    fileSizeEl.textContent = "Size: " + (file.size / 1024).toFixed(1) + " KB";
-    fileModifiedEl.textContent =
-      "Last modified: " + new Date(file.lastModified).toLocaleString();
+    const kbSize = (file.size / 1024).toFixed(1);
+    const lastDate = new Date(file.lastModified).toLocaleString();
 
-  
-    fileDimensions.textContent = "Dimensions: loading...";
+    nameText.textContent = `Name: ${file.name}`;
+    typeText.textContent = `Type: ${file.type}`;
+    sizeText.textContent = `Size: ${kbSize} KB`;
+    dateText.textContent = `Last modified: ${lastDate}`;
+    sizePxText.textContent = "Dimensions: loading...";
 
-    revokePreviewUrl();
-    preview.src = URL.createObjectURL(file);
+    clearOldImage();
+    img.src = URL.createObjectURL(file);
 
-    preview.onload = function () {
-      fileDimensions.textContent =
-        "Dimensions: " + preview.naturalWidth + " x " +
-        preview.naturalHeight + " px";
+    img.onload = () => {
+      sizePxText.textContent = `Dimensions: ${img.naturalWidth} x ${img.naturalHeight} px`;
     };
 
-    preview.onerror = function () {
-      fileDimensions.textContent = "Dimensions: could not load image";
+    img.onerror = () => {
+      sizePxText.textContent = "Dimensions: could not load image";
     };
 
-    resultSection.hidden = false;
+    box.hidden = false;
 
-    metaResultEl.textContent = "Metadata: checking...";
-    metaResultEl.className   = "neutral";
+    metaText.textContent = "Metadata: checking...";
+    metaText.className = "neutral";
 
-    let meta = null;
+    let data = null;
     try {
-      meta = await exifr.parse(file, true);
-    } catch (error) {
-      meta = null;
+      data = await exifr.parse(file, true);
+    } catch {
+      data = null;
     }
 
-    if (!meta) {
-      metaResultEl.textContent =
-        "Metadata: none found. This is normal for screenshots, and metadata " +
-        "can be removed, so it proves nothing either way.";
-      metaResultEl.className = "neutral";
+    if (!data) {
+      metaText.textContent = "Metadata: none found. This is normal for screenshots, and metadata can be removed, so it proves nothing either way.";
       return;
     }
 
-    const metaText = JSON.stringify(meta).toLowerCase();
-    const found = EDITORS.filter(function (name) {
-      return metaText.includes(name);
-    });
+    const rawData = JSON.stringify(data).toLowerCase();
+    const matchedApps = apps.filter(app => rawData.includes(app));
 
-    if (found.length > 0) {
-      metaResultEl.textContent =
-        "Metadata: SUSPICIOUS. Editing software found: " + found.join(", ");
-      metaResultEl.className = "suspicious";
+    if (matchedApps.length > 0) {
+      metaText.textContent = `Metadata: SUSPICIOUS. Editing software found: ${matchedApps.join(", ")}`;
+      metaText.className = "suspicious";
     } else {
-      metaResultEl.textContent =
-        "Metadata: found, and no editing software named. " +
-        "This is a weak signal only.";
-      metaResultEl.className = "clean";
+      metaText.textContent = "Metadata: found, and no editing software named. This is a weak signal only.";
+      metaText.className = "clean";
     }
   });
 
-
-  window.addEventListener("beforeunload", revokePreviewUrl);
-})();
+  window.addEventListener("beforeunload", clearOldImage);
