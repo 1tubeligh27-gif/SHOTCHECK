@@ -1,5 +1,5 @@
 ShotCheck
-A small, free tool to help you figure out if an image someone sent you looks original—or if it’s been edited.
+I built a  small, free tool to help you figure out if an image someone sent you looks original—or if it’s been edited.
 
 These days, anyone can tweak an image in a few minutes, and scammers count on people not noticing. I built ShotCheck to make their job a little harder, one image at a time.
 
