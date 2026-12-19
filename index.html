@@ -17,6 +17,7 @@
   <main>
     <section>
       <h2>Upload an image</h2>
+      <label for="fileInput">Choose an image to check</label>
       <input type="file" id="fileInput" accept="image/*">
     </section>
 
@@ -31,13 +32,18 @@
         <li id="fileModified"></li>
         <li id="metaResult"></li>
       </ul>
+
+      <h3>Why this result?</h3>
+      <ul id="reasons" aria-live="polite"></ul>
     </section>
 
     <section>
       <h3>How it works</h3>
       <p>
-        ShotCheck reads the metadata hidden inside your image, such as its type, size,
-        dates, and any editing software named in it, and shows you the result.
+        ShotCheck reads the metadata hidden inside your image and looks for signs of
+        editing: editing software named in specific metadata fields, a missing camera
+        make or model, and dates that don't line up. It lists each reason so you can
+        judge for yourself.
       </p>
     </section>
 
@@ -61,9 +67,18 @@
         and ShotCheck has no database.
       </p>
     </section>
+
+    <section>
+      <h3>About this project</h3>
+      <p>
+        ShotCheck started from a tutorial and was extended with targeted metadata field
+        matching, date comparisons, and a reasons list. AI tools were used to help write and
+        review parts of the code.
+      </p>
+    </section>
   </main>
 
-  <foot;er>
+  <footer>
     <p><small>ShotCheck &copy; 2026. Free to use. Results are estimates only.</small></p>
   </footer>
 
