@@ -11,3 +11,4 @@ Show a quick preview along with the basics (file name, type, size, and dimension
 Dig into the image's metadata—the hidden info tucked inside the file
 
 Flag anything that mentions editing tools like Photoshop or Canva
+DEMO: https://effortless-parfait-6afc2b.netlify.app/
